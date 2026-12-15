@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+client/dist/
+server/dist/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+client/.env
+server/.env
+
+# Temporary uploaded PDFs (keep folder via .gitkeep)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Logs and editor files
+*.log
+.DS_Store
+Thumbs.db
