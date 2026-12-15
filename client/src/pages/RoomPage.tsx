@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
+  Eye,
+  EyeOff,
   Layers,
   Loader2,
   Minimize2,
@@ -33,6 +35,7 @@ export function RoomPage() {
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showRoomCode, setShowRoomCode] = useState(false);
 
   // When opening /room/:roomId directly without a saved session, verify room exists
   useEffect(() => {
@@ -187,7 +190,7 @@ export function RoomPage() {
                   maxLength={40}
                   value={pendingName}
                   onChange={(e) => setPendingName(e.target.value)}
-                  placeholder="Ej. Carlos"
+                  placeholder="Ej. Chicharrón 2"
                   className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                 />
               </div>
@@ -248,9 +251,27 @@ export function RoomPage() {
               <span>Syncro</span>
             </Link>
             <span className="h-4 w-px bg-slate-700" />
-            <span className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 font-mono text-xs font-bold tracking-widest text-indigo-300">
-              {roomState.roomId}
-            </span>
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1">
+              <span
+                className="font-mono text-xs font-bold tracking-widest text-indigo-300 select-none"
+                aria-label={showRoomCode ? `Código de sala ${roomState.roomId}` : 'Código de sala oculto'}
+              >
+                {showRoomCode ? roomState.roomId : '••••••'}
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowRoomCode((prev) => !prev)}
+                title={showRoomCode ? 'Ocultar código de sala' : 'Mostrar código de sala'}
+                aria-label={showRoomCode ? 'Ocultar código de sala' : 'Mostrar código de sala'}
+                className="cursor-pointer rounded p-0.5 text-indigo-300/80 transition hover:bg-indigo-500/20 hover:text-white"
+              >
+                {showRoomCode ? (
+                  <EyeOff className="h-3.5 w-3.5" />
+                ) : (
+                  <Eye className="h-3.5 w-3.5" />
+                )}
+              </button>
+            </div>
             <span
               className={`inline-flex items-center gap-1 text-xs font-medium ${
                 isConnected ? 'text-emerald-400' : 'text-amber-400'

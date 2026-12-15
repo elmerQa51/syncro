@@ -191,7 +191,7 @@ export function HomePage() {
                   maxLength={40}
                   value={hostName}
                   onChange={(e) => setHostName(e.target.value)}
-                  placeholder="Ej. Elmer"
+                  placeholder="Ej. Chicharrón 1"
                   className="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                 />
               </div>
@@ -329,7 +329,7 @@ export function HomePage() {
                   maxLength={40}
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
-                  placeholder="Ej. Andrea"
+                  placeholder="Ej. Chicharrón 2"
                   className="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
