@@ -63,6 +63,9 @@ export function PdfSlideViewer({
     const loadingTask = pdfjsLib.getDocument({
       url: resolvedUrl,
       withCredentials: false,
+      disableRange: false,
+      disableStream: false,
+      rangeChunkSize: 262144, // 256 KB chunks for faster streaming of large decks (60+ slides)
     });
 
     loadingTask.promise

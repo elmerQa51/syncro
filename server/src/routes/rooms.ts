@@ -1,7 +1,7 @@
 import path from 'path';
 import { Router, Request, Response, NextFunction } from 'express';
 import multer from 'multer';
-import { MAX_PDF_SIZE_BYTES, UPLOADS_DIR } from '../config';
+import { MAX_PDF_MB, MAX_PDF_SIZE_BYTES, UPLOADS_DIR } from '../config';
 import { roomStore } from '../services/roomStore';
 
 const storage = multer.diskStorage({
@@ -47,7 +47,7 @@ export function createRoomsRouter(): Router {
         if (err instanceof multer.MulterError) {
           if (err.code === 'LIMIT_FILE_SIZE') {
             res.status(413).json({
-              error: 'El archivo PDF supera el tamaño máximo permitido de 20 MB.',
+              error: `El archivo PDF supera el tamaño máximo permitido de ${MAX_PDF_MB} MB.`,
             });
             return;
           }

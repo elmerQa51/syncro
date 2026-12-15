@@ -9,11 +9,9 @@ import {
   Smartphone,
   Upload,
 } from 'lucide-react';
-import { API_URL } from '../config';
+import { API_URL, MAX_PDF_BYTES, MAX_PDF_MB } from '../config';
 import { CreateRoomResponse, RoomExistsResponse } from '../types/syncro';
 import { saveRoomSession } from '../utils/session';
-
-const MAX_PDF_BYTES = 20 * 1024 * 1024; // 20 MB
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -44,7 +42,7 @@ export function HomePage() {
     }
 
     if (file.size > MAX_PDF_BYTES) {
-      setCreateError('El archivo supera el límite máximo de 20 MB.');
+      setCreateError(`El archivo supera el límite máximo de ${MAX_PDF_MB} MB.`);
       return;
     }
 
@@ -172,7 +170,7 @@ export function HomePage() {
               <div>
                 <h2 className="text-lg font-bold text-white">Crear una sala</h2>
                 <p className="text-xs text-slate-400">
-                  Sube tu archivo PDF (máx. 20 MB) y obtén un código de 6 caracteres
+                  Sube tu archivo PDF (máx. {MAX_PDF_MB} MB) y obtén un código de 6 caracteres
                 </p>
               </div>
             </div>
@@ -245,7 +243,7 @@ export function HomePage() {
                         Arrastra tu PDF aquí o haz clic para seleccionar
                       </p>
                       <p className="mt-1 text-xs text-slate-500">
-                        Formato .pdf · Tamaño máximo 20 MB
+                        Formato .pdf · Tamaño máximo {MAX_PDF_MB} MB
                       </p>
                     </>
                   )}

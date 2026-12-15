@@ -32,6 +32,7 @@ export interface RoomInternalState {
   activeControllerId: string | null;
   participants: Map<string, Participant>;
   createdAt: number;
+  lastActivityAt: number;
 }
 
 export type SlideAction = 'next' | 'prev' | 'goto';

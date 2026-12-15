@@ -40,6 +40,7 @@ export class RoomStore {
       : this.generateRoomId();
     const hostToken = crypto.randomBytes(24).toString('hex');
 
+    const now = Date.now();
     const room: RoomInternalState = {
       roomId,
       hostToken,
@@ -52,7 +53,8 @@ export class RoomStore {
       controlMode: 'free',
       activeControllerId: null,
       participants: new Map<string, Participant>(),
-      createdAt: Date.now(),
+      createdAt: now,
+      lastActivityAt: now,
     };
 
     this.rooms.set(roomId, room);
@@ -126,6 +128,7 @@ export class RoomStore {
       }
     }
 
+    room.lastActivityAt = Date.now();
     return { room, participant };
   }
 
@@ -155,6 +158,7 @@ export class RoomStore {
       }
     }
 
+    room.lastActivityAt = Date.now();
     return { room, roomId };
   }
 
@@ -238,6 +242,7 @@ export class RoomStore {
     const clampedSlide = Math.max(1, Math.min(nextSlide, maxSlide));
 
     room.currentSlide = clampedSlide;
+    room.lastActivityAt = Date.now();
     return { ok: true, room, updatedBy: participant };
   }
 
@@ -275,6 +280,7 @@ export class RoomStore {
       }
     }
 
+    room.lastActivityAt = Date.now();
     return { ok: true, room };
   }
 
@@ -312,7 +318,26 @@ export class RoomStore {
 
     room.controlMode = 'turn';
     room.activeControllerId = params.targetSocketId;
+    room.lastActivityAt = Date.now();
     return { ok: true, room };
+  }
+
+  /**
+   * Removes empty rooms that have been inactive for at least ttlMs,
+   * returning their pdfPaths so the server can free temporary disk space.
+   */
+  public cleanupInactiveRooms(ttlMs: number): Array<{ roomId: string; pdfPath: string }> {
+    const now = Date.now();
+    const removed: Array<{ roomId: string; pdfPath: string }> = [];
+
+    for (const [roomId, room] of this.rooms.entries()) {
+      if (room.participants.size === 0 && now - room.lastActivityAt >= ttlMs) {
+        this.rooms.delete(roomId);
+        removed.push({ roomId, pdfPath: room.pdfPath });
+      }
+    }
+
+    return removed;
   }
 }
 

@@ -5,7 +5,7 @@ Aplicación web desacoplada para presentar archivos PDF y sincronizar el cambio 
 ## Stack
 
 - **Frontend (`/client`):** React, Vite, TypeScript, Tailwind CSS, `pdfjs-dist`, `socket.io-client`.
-- **Backend (`/server`):** Node.js, Express, TypeScript, `socket.io`, `multer` (PDF hasta 20 MB), `cors`.
+- **Backend (`/server`):** Node.js, Express, TypeScript, `socket.io`, `multer` (PDF hasta 100 MB), `cors` con soporte HTTP Range Requests.
 
 ---
 
